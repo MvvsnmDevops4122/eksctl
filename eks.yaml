@@ -1,0 +1,27 @@
+# eksctl configuration file version
+apiVersion: eksctl.io/v1alpha5
+
+# Defines an EKS cluster configuration
+kind: ClusterConfig
+
+# Cluster details
+metadata:
+  name: roboshop-dev  # EKS cluster name
+  region: us-east-1   # AWS region where the cluster is created
+
+# Managed worker node group configuration
+managedNodeGroups:
+  - name: roboshop-dev  # Managed node group name
+
+    spot: true  # Use Spot Instances to reduce EC2 costs
+
+    # Instance types that can be used for worker nodes
+    # AWS selects an available instance type from this list
+    instanceTypes:
+      - m5.large
+      - m5a.large
+      - c5.large
+      - c5a.large
+      - r5.large
+
+    desiredCapacity: 2  # Maintain 2 worker nodes
